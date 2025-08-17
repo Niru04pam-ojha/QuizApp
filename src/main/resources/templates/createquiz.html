@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #ecf0f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-form {
+            background-color: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background-color: #27ae60;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #1e8449;
+        }
+
+        label {
+            float: left;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #34495e;
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-form">
+    <h2>Create a New Quiz</h2>
+    <form id="quizform" th:action="@{/create}" method="post">
+        <label for="category">Select Category:</label>
+        <select id="category" name="category" required>
+            <option value="" disabled selected>Select category</option>
+            <option value="Java">Java</option>
+            <option value="Python">Python</option>
+            <option value="C++">C++</option>
+            <option value="C">C</option>
+            <option value="DBMS">DBMS</option>
+            <option value="JavaScript">JavaScript</option>
+        </select>
+
+        <label for="title">Enter Name:</label>
+        <input type="text" id="title" name="title" placeholder="e.g Nirupam" required />
+
+        <button type="submit" class="btn">Create Quiz</button>
+    </form>
+</div>
+ <script>
+ console.log(localStorage.getItem("token"))
+const form = document.getElementById('quizform');
+
+form.addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const category = document.getElementById('category').value.trim();
+  const title = document.getElementById('title').value.trim();
+
+  const token = localStorage.getItem('token');
+  if (!token) {
+    alert('You must be logged in to create a quiz.');
+    window.location.href = '/login';
+    return;
+  }
+
+  // Send POST request with body only (no need to put query params in URL)
+  fetch('http://localhost:9092/create', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      'Authorization': 'Bearer ' + token
+    },
+    body: new URLSearchParams({ category, title })
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Failed to create quiz. Status: ' + response.status);
+    }
+    return response.text(); // because your controller returns a view name
+  })
+  .then(html => {
+	  
+  	  document.open();
+  	  document.write(html);
+  	  document.close();
+  	})
+  
+ // then(html => {
+  //  alert('Quiz created successfully!');
+    // Redirect to the "questioncreated" page
+  //  window.location.href = '/create';
+  //})
+  .catch(error => alert(error.message));
+});
+</script>
+ 
+</body>
+</html>

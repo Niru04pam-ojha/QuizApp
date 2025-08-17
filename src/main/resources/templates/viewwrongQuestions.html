@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Wrong Questions</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f8f9fa;
+    }
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+    }
+    .question-card {
+        background: #fff;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+    .question-text {
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #222;
+    }
+    .answer {
+        margin: 5px 0;
+        padding: 8px;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+    .your-answer {
+        background-color: #ffe5e5;
+        color: #d9534f;
+        font-weight: bold;
+    }
+    .correct-answer {
+        background-color: #e5ffe5;
+        color: #28a745;
+        font-weight: bold;
+    }
+    .btn {
+        display: inline-block;
+        padding: 10px 15px;
+        margin-top: 20px;
+        text-decoration: none;
+        background-color: #4CAF50;
+        color: white;
+        border-radius: 5px;
+    }
+    .btn:hover {
+        background-color: #45a049;
+    }
+</style>
+</head>
+<body>
+
+<h2>Wrong Questions</h2>
+
+<div th:each="wrongQ : ${wrongQuestions}" class="question-card">
+    <div class="question-text" th:text="${wrongQ.questionTitle}"></div>
+    <div class="answer your-answer">
+        Your Answer: <span th:text="${wrongQ.yourAnswer}"></span>
+    </div>
+    <div class="answer correct-answer">
+        Correct Answer: <span th:text="${wrongQ.rightAnswer}"></span>
+    </div>
+</div>
+
+<div style="text-align:center;">
+    <a href="/" class="btn">Go to Home</a>
+</div>
+
+</body>
+</html>

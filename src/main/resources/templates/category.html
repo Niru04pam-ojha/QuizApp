@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Choose Quiz Category</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: white;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+
+        form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .category-btn {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: #ffffff;
+            color: #333;
+            transition: background-color 0.3s ease;
+        }
+
+        .category-btn:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Select a Quiz Category</h2>
+    <form th:action="@{/start-quiz}" method="get">
+        <input type="hidden" name="category" value="Java" />
+        <button type="submit" name="category" value="Java" class="category-btn">Java</button>
+        <button type="submit" name="category" value="Python" class="category-btn">Python</button>
+        <button type="submit" name="category" value=".NET" class="category-btn">.NET</button>
+        <button type="submit" name="category" value="JavaScript" class="category-btn">JavaScript</button>
+        <button type="submit" name="category" value="C++" class="category-btn">C++</button>
+        <button type="submit" name="category" value="C" class="category-btn">C</button>
+    </form>
+</div>
+</body>
+</html>

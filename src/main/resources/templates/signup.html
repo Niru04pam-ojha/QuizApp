@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - QuizMaster</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-container {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background-color: #fff;
+      color: #333;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    a {
+      display: block;
+      margin-top: 15px;
+      color: white;
+      text-decoration: underline;
+    }
+
+    .error {
+      color: yellow;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Create an Account</h2>
+    <form th:action="@{/signup}" th:object="${userDataSubmission}" method="post">
+      <input type="text" th:field="*{username}" placeholder="Username" required>
+      <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+
+      <input type="email" th:field="*{email}" placeholder="Email" required>
+      <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+      <input type="password" th:field="*{password}" placeholder="Password" required>
+      <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+      <button class="btn" type="submit">Sign Up</button>
+    </form>
+    <a th:href="@{/login}">Already have an account? Login</a>
+  </div>
+</body>
+</html>

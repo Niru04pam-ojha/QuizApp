@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - QuizMaster</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: linear-gradient(to right, #ff9966, #ff5e62);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-container {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      text-align: center;
+      width: 300px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      background-color: #fff;
+      color: #333;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background-color: #f0f0f0;
+    }
+
+    a {
+      display: block;
+      margin-top: 15px;
+      color: white;
+      text-decoration: underline;
+    }
+
+    .error {
+      color: yellow;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container" id="App">
+    <h2>Login to Your Account</h2>
+
+    <form id="loginform" th:object="${loginDataSubmission}">
+      <input id="username" type="text" th:field="*{username}" placeholder="Username" required>
+      <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+
+      <input id="password" type="password" th:field="*{password}" placeholder="Password" required>
+      <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <a th:href="@{/signup}">Don't have an account? Sign Up</a>
+  </div>
+
+ <script>
+document.getElementById("loginform").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+    })
+    .then(response => {
+    	console.log(response);
+    	return response.json();
+    	})
+    
+    .then(data => {
+    	
+        if (data.jwt) {
+        	localStorage.setItem('token', data.jwt);
+            console.log("Token killer", data.jwt);
+           
+          
+            // Now call your protected API with the token
+           
+            fetch('/createquizes', {
+          	  method: 'GET',
+          	  headers: {
+          	    'Authorization': 'Bearer ' + localStorage.getItem('token')
+          	  }
+          	})
+          	.then(res => {
+          	  if (!res.ok) throw new Error('Unauthorized');
+          	  return res.text(); // HTML
+          	})
+          	.then(html => {
+          		localStorage.getItem('token');
+          	
+          	  document.open();
+          	  document.write(html);
+          	  document.close();
+          	  window.location.href = '/createquizes';
+          	})
+          	.catch(err => console.error(err));
+
+            
+            
+            
+            
+            
+        } else {
+            console.error("Login failed: No token received");
+        }
+    })
+    .catch(error => console.error('Error:', error))
+    });
+
+   
+
+</script>
+
+</body>
+</html>

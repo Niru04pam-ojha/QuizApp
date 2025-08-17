@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Quiz</title>
+</head>
+<body>
+    <h1>Create a New Quiz</h1>
+
+    <form id="quizForm">
+        <label for="category">Category:</label>
+        <input type="text" id="category" name="category" required>
+        <br><br>
+
+        <label for="title">Quiz Title:</label>
+        <input type="text" id="title" name="title" required>
+        <br><br>
+
+        <button type="submit">Create Quiz</button>
+    </form>
+
+    <p id="errorMessage" style="color:red;"></p>
+
+    <script>
+        document.getElementById("quizForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // stop normal form submission
+
+            const token = localStorage.getItem("token"); // JWT from login
+            if (!token) {
+                document.getElementById("errorMessage").textContent = "No token found. Please log in first.";
+                return;
+            }
+
+            const category = document.getElementById("category").value;
+            const title = document.getElementById("title").value;
+
+            fetch("/create", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "Authorization": "Bearer " + token
+                },
+                body: new URLSearchParams({
+                    category: category,
+                    title: title
+                })
+            })
+            .then(response => {
+                if (response.ok) {
+                    window.location.href = "/questioncreated"; // redirect
+                } else {
+                    document.getElementById("errorMessage").textContent = "Failed to create quiz. Error: " + response.status;
+                }
+            })
+            .catch(error => {
+                document.getElementById("errorMessage").textContent = "Error: " + error;
+            });
+        });
+    </script>
+</body>
+</html>
